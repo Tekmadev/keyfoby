@@ -25,10 +25,12 @@
  *   LEAD_CONFIRM_FROM       optional; address for customer confirmations (display name is
  *                           always "KeyFoby"); defaults to the LEAD_NOTIFY_FROM address
  *   SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY (fall back to the NEXT_PUBLIC_SUPABASE_* values)
- *   LEAD_ALLOWED_ORIGINS    optional, comma-separated; defaults to the keyfoby.com
- *                           origins plus this project's own Vercel URLs
- *   TURNSTILE_EXPECTED_HOSTNAMES  optional, comma-separated; defaults to the
- *                           hostnames of the allowed origins
+ *   LEAD_ALLOWED_ORIGINS    optional, comma-separated EXTRA origins. The site's own origins
+ *                           (SITE_ORIGINS: www.keyfoby.ca, keyfoby.ca, www.keyfoby.com,
+ *                           keyfoby.com) and this project's own Vercel URLs are always
+ *                           allowed; this variable only adds to them, it never replaces them
+ *   TURNSTILE_EXPECTED_HOSTNAMES  optional, comma-separated EXTRA hostnames; the hostnames
+ *                           of the allowed origins are always expected
  */
 
 const MAX_BODY_BYTES = 16 * 1024;
@@ -71,9 +73,17 @@ function fail(status: number, error: Fail["error"], field?: string): Response {
   return json(body, status);
 }
 
+/**
+ * The site's own origins. Always allowed, even when LEAD_ALLOWED_ORIGINS is set, so a stale
+ * env value can never lock the live form out (as it would after a domain move).
+ * www.keyfoby.ca is canonical (keyfoby.ca redirects to it). The keyfoby.com pair stays while
+ * that domain still serves or redirects to the site, and it keeps a rollback working.
+ */
+const SITE_ORIGINS = ["https://www.keyfoby.ca", "https://keyfoby.ca", "https://www.keyfoby.com", "https://keyfoby.com"];
+
 function allowedOrigins(env: Env): string[] {
-  const list = (env.LEAD_ALLOWED_ORIGINS || "https://www.keyfoby.com,https://keyfoby.com")
-    .split(",").map((s) => s.trim()).filter(Boolean);
+  const extra = (env.LEAD_ALLOWED_ORIGINS || "").split(",").map((s) => s.trim().toLowerCase().replace(/\/+$/, "")).filter(Boolean);
+  const list = [...SITE_ORIGINS, ...extra];
   // Vercel system env vars hold host names without the scheme.
   for (const host of [env.VERCEL_URL, env.VERCEL_BRANCH_URL, env.VERCEL_PROJECT_PRODUCTION_URL]) {
     if (host) list.push(`https://${host}`);
@@ -81,11 +91,11 @@ function allowedOrigins(env: Env): string[] {
   return list;
 }
 
+/** The allowed origins' host names, plus any extra ones from TURNSTILE_EXPECTED_HOSTNAMES. */
 function expectedHostnames(env: Env): Set<string> {
-  if (env.TURNSTILE_EXPECTED_HOSTNAMES) {
-    return new Set(env.TURNSTILE_EXPECTED_HOSTNAMES.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
-  }
-  return new Set(allowedOrigins(env).map((o) => { try { return new URL(o).hostname; } catch { return ""; } }).filter(Boolean));
+  const hosts = allowedOrigins(env).map((o) => { try { return new URL(o).hostname; } catch { return ""; } });
+  const extra = (env.TURNSTILE_EXPECTED_HOSTNAMES || "").split(",").map((s) => s.trim().toLowerCase());
+  return new Set([...hosts, ...extra].filter(Boolean));
 }
 
 /** Same rule as the database: +1 and 10 digits, area code not starting with 0/1. */
@@ -263,7 +273,7 @@ const BUSINESS = {
   phone: "(905) 467-6860",
   tel: "+19054676860",
   address: "40 Courtland Ave, Hamilton, ON L9B 1X6",
-  site: "https://www.keyfoby.com",
+  site: "https://www.keyfoby.ca",
   email: "keyfoby@gmail.com",
 };
 
@@ -306,7 +316,7 @@ export function buildCustomerEmail(ref: string, lead: Record<string, unknown>, p
 <p style="margin:0 0 16px">We'll call or text you at <strong>${escapeHtml(pretty)}</strong> with a price.</p>
 <p style="margin:0 0 8px">Locked out right now? Call <a href="tel:${BUSINESS.tel}">${escapeHtml(BUSINESS.phone)}</a>.</p>
 <p style="margin:0 0 16px">Need to add something? Just reply to this email.</p>
-<p style="margin:24px 0 0;font-size:12px;color:#666">KeyFoby, mobile car key locksmith<br>${escapeHtml(BUSINESS.address)} · <a href="${BUSINESS.site}">keyfoby.com</a> · ${escapeHtml(BUSINESS.email)}<br>You're getting this one email because you asked us for a quote. Don't want emails from us? Reply &quot;unsubscribe&quot; or email ${escapeHtml(BUSINESS.email)} and we won't email you again. <a href="${BUSINESS.site}/privacy-policy">Privacy policy</a></p>
+<p style="margin:24px 0 0;font-size:12px;color:#666">KeyFoby, mobile car key locksmith<br>${escapeHtml(BUSINESS.address)} · <a href="${BUSINESS.site}">keyfoby.ca</a> · ${escapeHtml(BUSINESS.email)}<br>You're getting this one email because you asked us for a quote. Don't want emails from us? Reply &quot;unsubscribe&quot; or email ${escapeHtml(BUSINESS.email)} and we won't email you again. <a href="${BUSINESS.site}/privacy-policy">Privacy policy</a></p>
 </body></html>`;
   return { subject, html, text };
 }
@@ -404,7 +414,11 @@ export function createHandler(deps: Deps) {
       if (request.method !== "POST") return json({ ok: false, error: "server" }, 405, { Allow: "POST" });
 
       const origin = request.headers.get("origin");
-      if (!origin || !allowedOrigins(deps.env).includes(origin)) return fail(403, "server");
+      if (!origin || !allowedOrigins(deps.env).includes(origin)) {
+        // Logged, so a domain that was never allowed shows up in the logs instead of failing silently.
+        console.warn(`lead: origin ${oneLine(origin || "missing", 80)} not allowed`);
+        return fail(403, "server");
+      }
       if (!(request.headers.get("content-type") || "").toLowerCase().startsWith("application/json")) return fail(415, "server");
       if (Number(request.headers.get("content-length") || 0) > MAX_BODY_BYTES) return fail(413, "invalid");
 

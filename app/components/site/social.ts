@@ -12,7 +12,7 @@ export function pageSocial(path: string, title: string, description: string): Pi
     openGraph: {
       title,
       description,
-      url: `https://www.keyfoby.com${path}`,
+      url: `https://www.keyfoby.ca${path}`,
       siteName: businessData.name,
       images: [{ url: og.image, width: 1200, height: 630, alt: og.imageAlt }],
       locale: "en_CA",

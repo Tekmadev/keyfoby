@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://www.keyfoby.com/warranty",
+    canonical: "https://www.keyfoby.ca/warranty",
   },
   ...pageSocial("/warranty", TITLE, DESCRIPTION),
 };
