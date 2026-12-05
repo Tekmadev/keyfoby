@@ -71,7 +71,7 @@ KeyFoby serves Hamilton, ON and surrounding areas, including:
 - **Email**: keyfoby@gmail.com
 - **WhatsApp**: +19054676860
 - **Address**: 40 Courtland Ave, Hamilton, ON L9B 1X6, Canada
-- **Website**: https://www.keyfoby.com
+- **Website**: https://www.keyfoby.ca
 
 ## Value proposition (why KeyFoby)
 

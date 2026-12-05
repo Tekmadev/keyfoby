@@ -5,6 +5,30 @@
   "outputDirectory": "out",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www\\.keyfoby\\.com"
+        }
+      ],
+      "destination": "https://www.keyfoby.ca/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!api/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "keyfoby\\.com"
+        }
+      ],
+      "destination": "https://www.keyfoby.ca/:path",
+      "statusCode": 301
+    }
+  ],
   "functions": {
     "api/lead.ts": {
       "maxDuration": 30

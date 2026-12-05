@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.keyfoby.com"),
+  metadataBase: new URL("https://www.keyfoby.ca"),
   title: businessData.seo.title,
   description: businessData.seo.description,
   authors: [{ name: businessData.name }],
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: "https://www.keyfoby.com",
+    canonical: "https://www.keyfoby.ca",
   },
   icons: {
     icon: [
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: businessData.seo.openGraph.title,
     description: businessData.seo.openGraph.description,
-    url: "https://www.keyfoby.com",
+    url: "https://www.keyfoby.ca",
     siteName: businessData.name,
     images: [
       {

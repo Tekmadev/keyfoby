@@ -5,7 +5,7 @@
 // (Truth Table in docs/PHASE0_PLAN.md). Anything not confirmed is marked
 // TODO(confirm) and must not be shown as a claim.
 
-const SITE_URL = "https://www.keyfoby.com";
+const SITE_URL = "https://www.keyfoby.ca";
 
 // Google Business Profile (Maps place 0x85d362d9688716f5:0xd2b2f9b7710cb4a0)
 const GOOGLE_MAPS_URL = "https://www.google.com/maps?cid=15182471860090352800";

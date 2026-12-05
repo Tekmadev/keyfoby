@@ -12,7 +12,7 @@ import { pageSocial } from "@/app/components/site/social";
 
 const TITLE = "Terms of Use | KeyFoby Automotive Locksmith Hamilton";
 const DESCRIPTION =
-  "Terms of use for keyfoby.com, the website of KeyFoby, a mobile car key locksmith in Hamilton, Ontario: quote requests, prices, acceptable use and contact.";
+  "Terms of use for keyfoby.ca, the website of KeyFoby, a mobile car key locksmith in Hamilton, Ontario: quote requests, prices, acceptable use and contact.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://www.keyfoby.com/terms-of-service",
+    canonical: "https://www.keyfoby.ca/terms-of-service",
   },
   ...pageSocial("/terms-of-service", TITLE, DESCRIPTION),
 };
@@ -94,7 +94,7 @@ const Email = () => (
 );
 
 export default function TermsOfService() {
-  const lastUpdated = "November 10, 2026";
+  const lastUpdated = "December 5, 2026";
 
   return (
     <>
@@ -109,7 +109,7 @@ export default function TermsOfService() {
               </div>
               <h1>Terms of Use</h1>
               <p className="legal-hero__sub">
-                The rules for using keyfoby.com and asking us for a quote
+                The rules for using keyfoby.ca and asking us for a quote
               </p>
               <div className="legal-hero__date">
                 <svg
@@ -160,7 +160,7 @@ export default function TermsOfService() {
 
           <Section id="about-these-terms">
             <p>
-              These terms cover your use of keyfoby.com, the website of
+              These terms cover your use of keyfoby.ca, the website of
               KeyFoby, a mobile car key locksmith based in Hamilton, Ontario.
               By using the site, you agree to them. If you don&apos;t agree,
               please don&apos;t use the site.

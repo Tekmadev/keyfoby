@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://www.keyfoby.com/privacy-policy",
+    canonical: "https://www.keyfoby.ca/privacy-policy",
   },
   ...pageSocial("/privacy-policy", TITLE, DESCRIPTION),
 };
@@ -112,7 +112,7 @@ const Email = () => (
 );
 
 export default function PrivacyPolicy() {
-  const lastUpdated = "November 10, 2026";
+  const lastUpdated = "December 5, 2026";
 
   return (
     <>
@@ -127,7 +127,7 @@ export default function PrivacyPolicy() {
               </div>
               <h1>Privacy Policy</h1>
               <p className="legal-hero__sub">
-                How KeyFoby handles your information when you use keyfoby.com
+                How KeyFoby handles your information when you use keyfoby.ca
               </p>
               <div className="legal-hero__date">
                 <svg
@@ -180,7 +180,7 @@ export default function PrivacyPolicy() {
             <p>
               KeyFoby is a mobile car key locksmith based in Hamilton, Ontario.
               This policy explains what happens to your information when you
-              visit keyfoby.com, ask us for a quote on it, or contact us from
+              visit keyfoby.ca, ask us for a quote on it, or contact us from
               it.
             </p>
             <p>
@@ -247,7 +247,7 @@ export default function PrivacyPolicy() {
             <List>
               <li>We do not store your IP address with your quote request.</li>
               <li>
-                There are no accounts or logins on keyfoby.com, and you cannot
+                There are no accounts or logins on keyfoby.ca, and you cannot
                 pay on the website.
               </li>
             </List>
@@ -341,7 +341,7 @@ export default function PrivacyPolicy() {
 
             <H3>Google Analytics and Google Ads</H3>
             <p>
-              keyfoby.com uses Google Analytics (including Google Analytics for
+              keyfoby.ca uses Google Analytics (including Google Analytics for
               Firebase) and Google Ads tags to measure visits and the results
               of our ads. These tags set cookies and similar browser storage.
               You can block them in your browser settings, or install{" "}
@@ -453,7 +453,7 @@ export default function PrivacyPolicy() {
 
           <Section id="children" shaded>
             <p>
-              keyfoby.com is for car owners and is not aimed at children. We do
+              keyfoby.ca is for car owners and is not aimed at children. We do
               not knowingly collect information from children. If you think a
               child has sent us their details, contact us and we will delete
               them.

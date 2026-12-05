@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://www.keyfoby.com/sitemap.xml
+Sitemap: https://www.keyfoby.ca/sitemap.xml
 
 # Major search engines
 User-agent: Googlebot

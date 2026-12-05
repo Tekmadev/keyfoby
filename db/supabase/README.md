@@ -1,6 +1,6 @@
 # Website leads database: run guide
 
-These SQL files store quote requests from the new keyfoby.com form in Supabase. You run them by hand in the Supabase SQL editor (project `grytdgpmewmxbdimpgrr`). We have no access to that account.
+These SQL files store quote requests from the new quote form on keyfoby.ca in Supabase. You run them by hand in the Supabase SQL editor (project `grytdgpmewmxbdimpgrr`). We have no access to that account.
 
 **That project is also the KeyFoby mobile app's live database.** So the scripts only add things:
 
