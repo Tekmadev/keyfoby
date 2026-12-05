@@ -7,7 +7,7 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path(.*)",
+      "source": "/:path((?!api/).*)",
       "has": [
         {
           "type": "host",
@@ -18,7 +18,7 @@
       "statusCode": 301
     },
     {
-      "source": "/:path(.*)",
+      "source": "/:path((?!api/).*)",
       "has": [
         {
           "type": "host",

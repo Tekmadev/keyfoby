@@ -94,7 +94,7 @@ const Email = () => (
 );
 
 export default function TermsOfService() {
-  const lastUpdated = "November 10, 2026";
+  const lastUpdated = "December 5, 2026";
 
   return (
     <>

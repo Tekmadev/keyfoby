@@ -76,8 +76,9 @@ function fail(status: number, error: Fail["error"], field?: string): Response {
 /**
  * The site's own origins. Always allowed, even when LEAD_ALLOWED_ORIGINS is set, so a stale
  * env value can never lock the live form out (as it would after a domain move).
- * www.keyfoby.ca is canonical (keyfoby.ca redirects to it). The keyfoby.com pair stays while
- * that domain still serves or redirects to the site, and it keeps a rollback working.
+ * www.keyfoby.ca is canonical (keyfoby.ca redirects to it). The keyfoby.com pair stays: the
+ * vercel.json redirects skip /api/, so a page left open on keyfoby.com before the move can still
+ * send its quote, and it keeps a rollback working.
  */
 const SITE_ORIGINS = ["https://www.keyfoby.ca", "https://keyfoby.ca", "https://www.keyfoby.com", "https://keyfoby.com"];
 
